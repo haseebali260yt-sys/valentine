@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Armeelia ❤️</title>
+<style>
+body {
+  background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+.container {
+  margin-top: 15%;
+}
+h1 {
+  font-size: 42px;
+}
+p {
+  font-size: 20px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+#yes {
+  background-color: #ff1493;
+  color: white;
+}
+#no {
+  background-color: #fff;
+  color: #ff1493;
+  position: absolute;
+}
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s infinite;
+}
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>💖 Armeelia 💖</h1>
+  <p>Will you be my Valentine?</p>
+
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no" onmouseover="moveNo()">No 😅</button>
+
+  <p style="margin-top:20px;font-size:16px;">— From Haseeb 🫂❤️</p>
+</div>
+
+<script>
+function yesClicked() {
+  document.body.innerHTML = `
+  <h1 style="margin-top:20%; color:white;">🎉 Yayyy! 🎉</h1>
+  <p style="font-size:24px;">Armeelia, you just made my day ❤️</p>
+  <p style="font-size:20px;">Happy Valentine’s Day 💐</p>
+  <p style="font-size:18px;">Always yours,</p>
+  <h2>Haseeb 🫶</h2>
+  `;
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.top = Math.random() * 80 + "%";
+  no.style.left = Math.random() * 80 + "%";
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.bottom = "0px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+</body>
+</html>
